@@ -52,7 +52,7 @@ El sistema tipográfico combina una fuente _serif_ robusta con remates cuadrados
 
 ### Familias Tipográficas
 
-- **Títulos (`--fuente-titulos`):** `'Arvo', 'Palatino Linotype', Palatino, serif`
+- **Títulos (`--fuente-titulos`):** `'Arvo', Verdana, Geneva, Tahoma, sans-serif`
   - Pesos disponibles: Regular (`400`), Italic (`400`), Bold (`700`), Bold Italic (`700`).
 - **Cuerpo (`--fuente-cuerpo`):** `'Lato', Georgia, 'Times New Roman', serif`
   - Pesos disponibles: Regular (`400`), Italic (`400`), Bold (`700`), Bold Italic (`700`).
@@ -114,6 +114,20 @@ La maquetación utiliza **CSS Grid** tanto para la estructura global como para l
 ### Cartel Ilustrativo (`.cartel`)
 
 - **Efecto visual:** Aplica un filtro vintage en reposo (`sepia(40%) contrast(110%) brightness(95%)`) que se restaura a sus colores originales al pasar el cursor (`transition: filter 0.5s ease`).
+- **Ancho máximo del figure del cartel:** `650px`.
+- **Color de fondo del figure**: `#24130d`.
+- **Alto máximo de la imagen del cartel**: `1000px`
+- **Border radio de la imagen:** `10px`.
+
+### Cards (.cards)
+
+- Borde redondeado card `12px`.
+- Emplea grid que no precisa media queries.
+- Tamaño mínimo de las cards 280px, máximo auto.
+- Imagenes:
+  - Alto máximo de la imagen de las cards: `190px`.
+  - Borde redondeado: `8px`.
+  - Margen inferior: `8px`.
 
 ### Botones (`.btn`)
 
