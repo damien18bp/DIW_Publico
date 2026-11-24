@@ -28,7 +28,16 @@
   --color-sobretitulos: #b65b2c;
   --bg-color: #f4ede2;
   --bg-cabecera-pie: #37271e;
-  --bg-panel: #fffdf9;
+  --bd-panel: #fffdf9;
+  --color-sobretitulo-cabecera: #ffd79a;
+  --bd-lendas: #ead9c3;
+  --bd-inputs: #ffffff ;
+  --borde-inputs: #b9aa9b;
+  --texto-secundario: #76675b;
+  --menu-hover: #ffd18a;
+  --resaltado-activo: #a65d2b;
+  --contorno-confirmacion: #39834b;
+  --contorno-error: #bd4035;
   font: 14px/1.6 var(--fuente-cuerpo);
   color: var(--color-texto);
 }
@@ -45,18 +54,82 @@ body {
     "pie pie";
   /* grid-template-rows: repeat(2, auto) 1fr auto; */
   background-color: var(--bg-color);
+  color: var(--color-texto);
 }
 
 img{
+  display: block;
   width: 100%;
   object-fit: cover;
 } 
+
+h1,h2,h3{
+  font-family: var(--fuente-titulos);
+}
+
+h1{
+  font-size: clamp(2.2rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 1.08;
+  text-shadow: 2px 3px 8px #24130d;
+}
+
+h2{
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  color: var(--color-secundario);
+}
+
+h3{
+  font-size: 1.4rem;
+  color: var(--color-secundario);
+}
+
+.etiqueta, 
+.sobretitulo{
+  color: var(--color-sobretitulos);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+}
+
+.dato-numero{
+  font-family: var(--fuente-cuerpo);
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 1;
+}
 
 /*=============================================
 =            Estilos de la cabecera            =
 =============================================*/
 .cabecera {
   grid-area: cabecera;
+  background-color: var(--bg-cabecera-pie);
+  color: var(--color-texto-cabecera);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 2rem;
+  text-align: center;
+}
+
+.header-logo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-logo img{
+  width: 100px;
+}
+
+.cabecera .sobretitulo{
+  color: var(--color-sobretitulo-cabecera);
 }
 
 
@@ -68,6 +141,44 @@ img{
 =============================================*/
 .menu {
   grid-area: menu;
+  background-color: var(--color-secundario);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.menu ul{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  padding: 1rem;
+}
+
+.menu a{
+  position: relative;
+  display: inline-block;
+  color: var(--color-texto-cabecera);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 20px;
+  background-color: var(--menu-hover);
+  transition: all 0.5s ease-out;
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after,
+.menu a.activa::after {
+  width: 100%;
 }
 
 
@@ -80,9 +191,209 @@ img{
 .contenido {
   grid-area: contenido;
   width: min(1120px, 92%);
-
+  margin: 2.5rem auto;
+  display: grid;
+  gap: 1.8rem;
 }
 
+/* ---------- Panel ---------- */
+
+.panel{
+  background-color: var(--bd-panel);
+  border-radius: 14px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: 0 5px 18px rgba(65, 39, 22, 0.09);
+}
+
+.seccion-cabecera{
+  margin-bottom: 1.2rem;
+}
+
+.panel p + p,
+.panel article + article{
+  margin-top: 1rem;
+}
+
+/* ---------- INTRODUCCION Y DATOS ---------- */
+
+.introduccion{
+  display: grid;
+  grid-template-columns: 1fr auto; 
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dato{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  background-color: var(--color-secundario);
+  color: var(--color-texto-cabecera);
+  transition: background-color 0.3s ease;
+}
+
+.dato:hover {
+  background-color: var(--color-sobretitulos);
+}
+
+.dato-numero {
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.dato-mes {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+/* ---------- CARTEL ---------- */
+
+.cartel figure{
+  max-width: 650px;
+  background-color: #24130d;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.cartel img{
+  width: 100%;
+  max-height: 1000px;
+  border-radius: 10px;
+  filter: sepia(40%) contrast(110%) brightness(95%);
+  transition: filter 0.5s ease;
+}
+
+.cartel img:hover{
+  filter: none;
+}
+
+figcaption{
+  color: var(--texto-secundario);
+}
+
+/* ---------- TARJETA ---------- */
+
+.cards{
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card{
+  background-color: var(--bd-panel);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease-out;
+}
+
+.card:hover{
+  transform: translateY(-4px);
+}
+
+.card img{
+  width: 100%;
+  height: 190px;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  filter: brightness(85%);
+  transition: filter 0.2s ease-out;
+}
+
+.card:hover img{
+  filter: brightness(100%);
+  transform: translateY(-4px);
+}
+
+/* ---------- LENDAS ---------- */
+
+.lendas{
+  background-color: var(--bd-lendas);
+}
+
+/* ---------- FORMULARIO ---------- */
+
+.contacto form p{
+  margin-top: 1rem;
+}
+
+.contacto label{
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.contacto input,
+.contacto select,
+.contacto textarea{
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--borde-inputs);
+  border-radius: 6px;
+  background-color: var(--bd-inputs);
+  color: var(--color-texto);
+  font: inherit ;
+}
+
+.contacto :is(input, select, textarea):valid{
+  border: var(--contorno-confirmacion);
+}
+
+.contacto :is(input, select, textarea):invalid{
+  color: var(--contorno-error);
+}
+
+.contacto :is(input, select, textarea):focus{
+  border-color: var(--resaltado-activo);
+  outline: 1px solid var(--resaltado-activo);
+}
+
+.contacto p:has(:focus) > label{
+  font-weight: 700;
+}
+
+.aceptacion{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contacto input[type="checkbox"]{
+  width: auto;
+  transform: scale(1.2);
+  accent-color: var(--texto-secundario);
+}
+
+/* ---------- BOTON ---------- */
+
+
+.btn{
+  margin-top: 1.2rem;
+  background-color: var(--color-secundario);
+  color: white;
+  text-transform: uppercase;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover{
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 4px;
+}
 
 /*=====  End of Estilos del main  ======*/
 
@@ -92,7 +403,73 @@ img{
 =============================================*/
 .pie {
   grid-area: pie;
+  background-color: var(--bg-cabecera-pie);
+  color: var(--color-texto-cabecera);
+  padding: 2rem;
+  text-align: center;
 }
 
+.pie a{
+  position: relative;
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--color-texto-cabecera);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.pie a::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  border-radius: 20px;
+  background-color: var(--menu-hover);
+  transition: all 0.5s ease-out;
+}
+
+.pie a:hover::after,
+.pie a:focus-visible::after {
+  width: 100%;
+}
 
 /*=====  End of Estilos del pie  ======*/
+
+/*=============================================
+=            Media queries            =
+=============================================*/
+
+/* Tableta: las tarjetas ya se adaptan solas con auto-fit, solo se afina el espacio */
+@media (min-width: 768px) {
+  .cards {
+    gap: 1.8rem;
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1024px) {
+  .cabecera {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .header-logo {
+    align-items: flex-start;
+  }
+
+  .contenido {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .introduccion,
+  .cartel,
+  .tradiciones {
+    grid-column: 1 / -1;
+  }
+
+  .introduccion {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+}
