@@ -83,7 +83,7 @@ img {
 }
 
 .logo img {
-    justify-self: startz;
+    justify-self: start;
     display: block;
     height: 3rem;
     width: auto;
@@ -166,6 +166,101 @@ img {
 }
 
 /*=============================================
+ =                 Portada                    =
+ =============================================*/
+
+.portada {
+    /*ocupa toda el tamaño*/
+  width: 100%;
+  /*coemnzamos la distibucion flexible*/
+  display: flex;
+  /*alineamos los elemntos al final de la linea en vertical*/
+  align-items: flex-end;
+  min-height: 70vh;
+  /*separacion de la "caja" con respeto al borde*/
+  padding: 3rem 3rem;
+
+  /*codigo de la iamgen*/
+  background-image:
+    linear-gradient(180deg, transparent, var(--color-oscuro)),
+    url("../img/portada.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: var(--color-fondo);
+}
+
+.portada__contenido{
+    /*empezamos flexible*/
+    display: flex;
+    /*direccion en columna de los elementos*/
+    flex-direction: column;
+    /* alinear al comienzo el horizontal*/
+    align-items: flex-start; 
+    /*separacion entre los elementos*/
+    gap: 3rem;
+}
+
+.portada h1 span{
+    /* salto de linea del elemento*/
+    display: block;
+    color: var(--color-secundario);
+}
+
+.portada__etiqueta {
+    /*el elemento sigue al resto pero con sus propias dimensiones*/
+  display: inline-block;
+  /* separacion entre texto y caja (construeyes una caja)*/
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-destacado);
+  color: var(--color-oscuro);
+  /*Texto en negrita*/
+  font-weight: bold;
+}
+
+
+/*=============================================
+ =                 Botones                    =
+ =============================================*/
+
+.btn {
+    /*el elemento sigue al resto pero con sus propias dimensiones*/
+  display: inline-block;
+  /* separacion entre texto y caja (construeyes una caja)*/
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-secundario);
+  color: var(--color-fondo);
+  /*Texto en negrita*/
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.btn:hover{
+    /*borde exterior sin alterar espacios*/
+    outline: 4px solid var(--color-secundario);
+    /*caunta separacion*/
+    outline-offset: 5px;
+}
+
+/*=============================================
+ =                 Propuesta                  =
+ =============================================*/
+
+ .cards__card{
+    display: flex;
+    flex-direction: row;
+ }
+
+.card{
+    display: block;
+    
+}
+
+
+/*=============================================
  =               Media Query                  =
  =============================================*/
 @media (min-width: 768px) {
@@ -185,5 +280,9 @@ img {
     .menu ul {
         flex-direction: row;
         gap: 2rem;
+    }
+
+    .card{
+        flex-direction: column;
     }
 }
