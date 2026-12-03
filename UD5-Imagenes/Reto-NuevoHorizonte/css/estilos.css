@@ -1,0 +1,189 @@
+/*=============================================
+ =            Estilos generales            =
+ =============================================*/
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-principal: #254C3B;
+    --color-oscuro: #203B30;
+    --color-secundario: #D39B43;
+    --color-secundario-hover: #B77C28;
+    --color-destacado: #F0C477;
+    --color-texto: #263238;
+    --color-fondo: #F1F4F1;
+    --color-pie: #FFFFFF;
+    --color-cabecera: rgba(255, 255, 255, 0.644);
+
+    --fuente-principal: 'Arial', Helvetica, sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1.0;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+}
+
+.logo {
+    width: 190px;
+}
+
+.portada {
+    width: 700px;
+    min-height: 500px;
+}
+
+.portada__texto {
+    width: 600px;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+/*=============================================
+ =                 Cabecera                   =
+ =============================================*/
+
+.cabecera {
+    background-color: var(--color-cabecera);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.logo img {
+    justify-self: startz;
+    display: block;
+    height: 3rem;
+    width: auto;
+}
+
+
+/*=============================================
+ =                   MENU                     =
+ =============================================*/
+
+.menu ul {
+    /*Activa el modelo padre e hijos*/
+    display: flex;
+
+    /*Esto para indicar que en movil seria columna*/
+    flex-direction: column;
+
+    /*El espacio*/
+    gap: 1rem;
+
+    /*Margen general*/
+    margin: 0;
+
+    /*Margen dentro de caja*/
+    padding: 0;
+
+    /*Quitar el estilo(Ej. puntos en listas)*/
+    list-style: none;
+}
+
+.menu li {
+    /*Hacer que la cosa ocupe todo el contenido*/
+    width: fit-content;
+}
+
+.menu a {
+    /* Salto de linea para cada linea*/
+    display: block;
+
+    /*Margen dentro de caja*/
+    padding: 0.25rem 0;
+
+    /*Tamaño de la fuente*/
+    font-size: 1.2rem;
+
+    /*Color de la letra*/
+    color: var(--color-texto);
+
+    /*Decoracion del texto*/
+    text-decoration: none;
+}
+
+.menu .linea {
+    /*Ancho (ninguan ya que no se vera)*/
+    width: 0;
+
+    /*Alto de la linea */
+    height: 3px;
+
+    /*Margen superior*/
+    margin-top: 0.15rem;
+
+    /*Color de la linea (Dejamos transparente para entender que hay algo)*/
+    background-color: transparent;
+
+    /*Redondeo para la linea*/
+    border-radius: 20px;
+
+    /*Trasicion para que aparezca la linea*/
+    transition: all 0.3s ease-in-out;
+}
+
+.menu a:hover .linea,
+.menu a:focus-visible .linea {
+    /*Color que adquirira la linea*/
+    background-color: var(--color-secundario);
+
+    /*Tamaño de la linea para hacerla visible*/
+    width: 100%;
+}
+
+/*=============================================
+ =               Media Query                  =
+ =============================================*/
+@media (min-width: 768px) {
+    .portada {
+        height: 650px;
+    }
+
+    .cabecera {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
