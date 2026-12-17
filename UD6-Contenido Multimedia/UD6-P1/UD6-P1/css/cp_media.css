@@ -14,14 +14,25 @@
 */
 
 /* Estilos de reproducción de audio y vídeo */
-audio{
+audio,
+video{
    width: 90%;
    display: block;
    margin: 10px auto;
    border-radius: 26px;
-   box-shadow: 8px 8px 0 15px rgb(51 51 51);
+   box-shadow: 8px 8px 15px rgba(51 51 51);
 }
 
 
 /* Estilos de pista */
 
+::cue{
+   background-color: rgba(0, 0, 0, 0.3);
+   color: orange;
+   font: 1.2em serif;
+}
+
+::cue(.principal){
+   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+   font: 2.5rem serif;
+}

@@ -1,0 +1,17 @@
+WEBVTT
+
+Titulo
+00:00.500 --> 00:10.500 line:5% align:center
+<c.titulo>The Hat Rack Dance</c>
+
+Substitulo
+00:15.500 --> 00:20.500 line:5% align:center
+<i>Royal Wedding (1951)</i>
+
+Narrador
+00:30.000 --> 00:40.000 line:0% position:0% align:start
+<c.narrador>It was the best of times...</c>
+
+Fin
+00:50.000 --> 01:11.000 line:80% position:90% align:end
+See more videos on <i>Cinema Penguin</i>
